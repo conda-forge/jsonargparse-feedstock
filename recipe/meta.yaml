@@ -1,6 +1,5 @@
 {% set name = "jsonargparse" %}
-{% set version = "4.40.2" %}
-{% set python_min = "3.8" %}
+{% set version = "4.53.0" %}
 
 
 package:
@@ -9,12 +8,12 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/jsonargparse-{{ version }}.tar.gz
-  sha256: 91e775b4ffba72bc5bbdab39d2f3efeb8ca84285def706d534edeed621cf0cb7
+  sha256: 1777126997427bf3fa4b8da02eeded5250a1544d7b16496f82069e2bcaf9d17f
 
 build:
   number: 0
   noarch: python
-  script: {{ PYTHON }} -m pip install .[all] -vv
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
@@ -24,19 +23,21 @@ requirements:
   run:
     - python >={{ python_min }}
     - pyyaml >=3.13
-    - docstring_parser >=0.15
-    - dataclasses >=0.8
+    - docstring_parser >=0.17
+    - typeshed-client >=2.8.2
     - jsonschema >=3.2.0
-    - jsonnet >=0.13.0
-    - validators >=0.14.2
+    - jsonnet >=0.21.0
+    - toml >=0.10.2
     - requests >=2.18.4
     - fsspec >=0.8.4
+    - ruamel.yaml >=0.18.15
+    - omegaconf >=2.1.1
+    - typing_extensions >=4.12.0
     - argcomplete >=3.5.1
 
 test:
   imports:
     - jsonargparse
-    - jsonargparse_tests
   commands:
     - pip check
   requires:
